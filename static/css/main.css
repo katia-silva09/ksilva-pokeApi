@@ -1,16 +1,7 @@
 html {
   font-size: 68%;
 }
-hr {
-  padding: 0px;
-  margin: 0px;
-  border: 1px #cfcdcd solid;
-}
-h3 {
-  margin: 0px;
-  padding: 0px;
-  font-size: 1.8rem;
-}
+
 html,
 body {
   margin: 0;
@@ -24,6 +15,12 @@ h1 {
 .panel-scroll {
   height: 80vh;
   overflow-y: scroll;
+}
+
+.scroll-container {
+  height: 100%;
+  overflow-y: auto;
+  width: 100%;     
 }
 
 /* Contenedor de los Pokémon */
@@ -58,8 +55,8 @@ h1 {
 .card img {
   display: block;
   margin: 0 auto; 
-  width: 100px; 
-  height: 100px;
+  width: 50%; 
+  height: 50%;
 }
 
 /* Nombre del Pokémon */

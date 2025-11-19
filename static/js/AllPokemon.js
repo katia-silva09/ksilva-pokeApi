@@ -30,13 +30,19 @@ const renderPokemonList = async () => {
     <h1>Lista de Pokémon</h1>
     <div class="scroll-container">
       ${pokemons.results
-        .map(
-          (p) => `
-        <div class="poke-item" onclick="renderPokemonDetails('${p.name}')">
-          ${p.name}
-        </div>
-      `
-        )
+        .map((p) => {
+          const id = p.url.split("/")[6];
+          const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+
+          return `
+            <div class="card">
+              <div class="margin-10" onclick="renderPokemonDetails('${p.name}')">
+                <img src="${imgUrl}" alt="${p.name}" />
+                <span>${p.name}</span>
+              </div>
+            </div>
+          `;
+        })
         .join("")}
     </div>
   `;
