@@ -69,3 +69,46 @@ h1 {
   text-transform: capitalize; 
   color: #333;
 }
+
+/* Estilo del texto pagina principal */
+.title{
+  text-align: center;
+  font-size: 2rem;
+}
+
+.text-title{
+  font-size: 0.8rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.featured{
+  text-align: left;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  padding-left: 10%;
+}
+/* Estilos del botón "All Pokemons" */
+
+.buttonAllPok {
+  display: flex;               
+  justify-content: center;     
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.btn-allPokemons {
+  padding: 15px 40px;         
+  border-radius: 30px;        
+  background-color: #b73bdd;   
+  border: none;                
+  cursor: pointer;            
+  font-size: 16px;            
+  font-weight: bold;
+  color: white ;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-allPokemons:hover {
+  transform: scale(1.05);      
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3); 
+}
