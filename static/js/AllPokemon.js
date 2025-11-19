@@ -50,6 +50,7 @@ window.renderPokemonDetails = async (name) => {
 
   listPokemons.innerHTML = "";
   pokemonDetails.innerHTML = `
+  <div class="card">
     <h1>${data.name.toUpperCase()}</h1>
     <img class="poke-img" src="${data.sprites.front_default}" />
     <h3>Stats</h3>
@@ -62,10 +63,13 @@ window.renderPokemonDetails = async (name) => {
     <ul>
       ${data.abilities.map((a) => `<li>${a.ability.name}</li>`).join("")}
     </ul>
-    <button onclick="renderEvolutionScreen('${
-      data.name
-    }')">Ver evoluciones</button>
-  `;
+  </div>
+  <div class="buttonAllPok">
+      <button class="btn-allPokemons" onclick="renderEvolutionScreen('${
+        data.name
+      }')">Ver evoluciones</button>
+  </div>
+`;
 };
 
 window.renderEvolutionScreen = async (name) => {
@@ -88,24 +92,25 @@ window.renderEvolutionScreen = async (name) => {
   listPokemons.innerHTML = "";
   pokemonDetails.innerHTML = `
     <h1>Evoluciones de ${name}</h1>
-    <div class="evo-list">
+    <div class="data-container">
       ${evoDetails
         .map(
           (p) => `
-        <div class="evo-card">
-          <h3>${p.name}</h3>
-          <img class="poke-img" src="${p.sprites.front_default}" />
-          <p>Height: ${p.height}</p>
-          <p>Weight: ${p.weight}</p>
-          <p>Tipos: ${p.types.map((t) => t.type.name).join(", ")}</p>
-          <h4>Stats</h4>
-          <ul>
-            ${p.stats
-              .map((s) => `<li>${s.stat.name}: ${s.base_stat}</li>`)
-              .join("")}
-          </ul>
-        </div>
-      `
+          <div class="card">
+            <h3>${p.name}</h3>
+            <img class="img" src="${p.sprites.front_default}" />
+            <p>Height: ${p.height}</p>
+            <p>Weight: ${p.weight}</p>
+            <p>Tipos: ${p.types.map((t) => t.type.name).join(", ")}</p>
+
+            <h4>Stats</h4>
+            <ul>
+              ${p.stats
+                .map((s) => `<li>${s.stat.name}: ${s.base_stat}</li>`)
+                .join("")}
+            </ul>
+          </div>
+        `
         )
         .join("")}
     </div>
