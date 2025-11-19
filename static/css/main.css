@@ -167,3 +167,45 @@ h1 {
   width: 100%;
   flex-direction: column;
 }
+
+
+/* Estructura en dos columnas dentro de la card */
+.details-card {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+/* Columna izquierda */
+.details-left {
+  width: 40%;
+  text-align: center;
+  border-right: 2px solid #ddd;
+  padding-right: 20px;
+}
+
+/* Columna derecha */
+.details-right {
+  width: 60%;
+  padding-left: 20px;
+}
+
+/* Tamaño del título en detalles */
+.details-left h1 {
+  font-size: 2rem;
+  color: #4a148c;
+  margin-bottom: 20px;
+}
+
+/* Botón alineado a la derecha */
+.btn-evolve-container {
+  margin-top: 20px;
+  text-align: right;
+}
+
+/* Ajustar imagen */
+.details-left img {
+  width: 150px;
+  height: 150px;
+}

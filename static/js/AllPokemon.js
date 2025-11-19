@@ -50,26 +50,38 @@ window.renderPokemonDetails = async (name) => {
 
   listPokemons.innerHTML = "";
   pokemonDetails.innerHTML = `
-  <div class="card">
-    <h1>${data.name.toUpperCase()}</h1>
-    <img class="poke-img" src="${data.sprites.front_default}" />
-    <h3>Stats</h3>
-    <ul>
-      ${data.stats
-        .map((s) => `<li>${s.stat.name}: ${s.base_stat}</li>`)
-        .join("")}
-    </ul>
-    <h3>Habilidades</h3>
-    <ul>
-      ${data.abilities.map((a) => `<li>${a.ability.name}</li>`).join("")}
-    </ul>
-  </div>
-  <div class="buttonAllPok">
-      <button class="btn-allPokemons" onclick="renderEvolutionScreen('${
-        data.name
-      }')">Ver evoluciones</button>
-  </div>
-`;
+    <div class="card details-card">
+      
+      <div class="details-left">
+        <h1>${data.name.toUpperCase()}</h1>
+        <img class="poke-img" src="${data.sprites.front_default}" />
+      </div>
+
+      <div class="details-right">
+        <h3>Stats</h3>
+        <ul>
+          ${data.stats
+            .map((s) => `<li>${s.stat.name}: ${s.base_stat}</li>`)
+            .join("")}
+        </ul>
+
+        <h3>Habilidades</h3>
+        <ul>
+          ${data.abilities
+            .map((a) => `<li>${a.ability.name}</li>`)
+            .join("")}
+        </ul>
+
+        <div class="btn-evolve-container">
+          <button class="btn-allPokemons"
+            onclick="renderEvolutionScreen('${data.name}')">
+            Ver evoluciones
+          </button>
+        </div>
+      </div>
+
+    </div>
+  `;
 };
 
 window.renderEvolutionScreen = async (name) => {
