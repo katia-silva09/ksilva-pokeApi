@@ -22,8 +22,9 @@ const renderPokemons = (pokemons) => {
     html += `
       <div class="card">
         <div class="margin-10">
-          <h3>${pokemon.name}</h3>
           <img src="${imgUrl}" />
+          <h3>${pokemon.name}</h3>
+
         </div>
       </div>
     `;
