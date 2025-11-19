@@ -27,8 +27,6 @@ const renderPokemonList = async () => {
 
   pokemonDetails.innerHTML = "";
   listPokemons.innerHTML = `
-    <h1>Lista de Pokémon</h1>
-    <div class="scroll-container">
       ${pokemons.results
         .map((p) => {
           const id = p.url.split("/")[6];
@@ -38,13 +36,12 @@ const renderPokemonList = async () => {
             <div class="card">
               <div class="margin-10" onclick="renderPokemonDetails('${p.name}')">
                 <img src="${imgUrl}" alt="${p.name}" />
-                <span>${p.name}</span>
+                <h3>${p.name}</h3>
               </div>
             </div>
           `;
         })
         .join("")}
-    </div>
   `;
 };
 
