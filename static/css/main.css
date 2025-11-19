@@ -1,0 +1,27 @@
+html {
+  font-size: 68%;
+}
+hr {
+  padding: 0px;
+  margin: 0px;
+  border: 1px #cfcdcd solid;
+}
+h3 {
+  margin: 0px;
+  padding: 0px;
+  font-size: 1.8rem;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #e7e5e4;
+}
+h1 {
+  margin: 0;
+  padding: 0;
+}
+.panel-scroll {
+  height: 80vh;
+  overflow-y: scroll;
+}
